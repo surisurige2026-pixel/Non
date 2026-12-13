@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -748,7 +749,7 @@
       position: absolute;
       top: 9px;
       right: 9px;
-      z-index: 6;
+      z-index: 8;
       padding: 3px 10px;
       border-radius: 999px;
       background: #1e293b;
@@ -758,11 +759,18 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      pointer-events: none;
+      cursor: pointer;
       max-width: 62%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .char-huneum-badge.is-hidden {
+      background: rgba(250, 249, 245, 0.92);
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      font-size: 11px;
     }
 
     .char-huneum-badge .badge-glyph {
@@ -2058,10 +2066,10 @@
               </svg>
 
               <div id="stroke-badge" class="stroke-badge">0 / 0획</div>
-              <div id="char-huneum-badge" class="char-huneum-badge">
+              <button type="button" id="char-huneum-badge" class="char-huneum-badge" title="눌러서 훈·음 숨기기/보기" aria-pressed="true">
                 <span id="badge-glyph" class="badge-glyph">子</span>
                 <span id="badge-huneum">스승/아들 자</span>
-              </div>
+              </button>
               <div id="mistake-pill" class="mistake-pill">오답 0회</div>
               <div id="complete-overlay" class="complete-overlay">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -2342,6 +2350,17 @@
             </div>
             <label class="switch">
               <input id="opt-show-outline" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              쓰기 칸 음·뜻(훈음) 표시
+              <small>쓰기 칸 오른쪽 위의 한자 뜻과 음을 보이거나 숨깁니다</small>
+            </div>
+            <label class="switch">
+              <input id="opt-show-canvas-huneum" type="checkbox" />
               <span class="slider"></span>
             </label>
           </div>
@@ -2843,6 +2862,7 @@
             ttsSlow: false,
             autoAdvance: true,
             showOutlineDefault: true,
+            showCanvasHunEum: true,
             showFullReadingDefault: true,
             showMeaningDefault: true,
             showKidNoteDefault: true,
@@ -2962,6 +2982,7 @@
         writingCard: document.getElementById('writing-card'),
         hanziTarget: document.getElementById('hanzi-target'),
         strokeBadge: document.getElementById('stroke-badge'),
+        charHuneumBadge: document.getElementById('char-huneum-badge'),
         badgeGlyph: document.getElementById('badge-glyph'),
         badgeHuneum: document.getElementById('badge-huneum'),
         mistakePill: document.getElementById('mistake-pill'),
@@ -3028,6 +3049,7 @@
         btnEditSave: document.getElementById('btn-edit-save'),
 
         optShowOutline: document.getElementById('opt-show-outline'),
+        optShowCanvasHuneum: document.getElementById('opt-show-canvas-huneum'),
         optAutoAdvance: document.getElementById('opt-auto-advance'),
         optShowFullReading: document.getElementById('opt-show-full-reading'),
         optShowMeaning: document.getElementById('opt-show-meaning'),
@@ -3282,6 +3304,21 @@
         setTimeout(() => el.writingCard.classList.remove(cls), type === 'error' ? 180 : 600);
       }
 
+      function renderCanvasHunEumBadge(token = null) {
+        const tok = token || currentFlatTokens[activeTokenIndex];
+        const visible = store.settings.showCanvasHunEum !== false;
+        el.charHuneumBadge.classList.toggle('is-hidden', !visible);
+        el.charHuneumBadge.setAttribute('aria-pressed', visible ? 'true' : 'false');
+        if (visible && tok) {
+          el.badgeGlyph.style.display = 'inline';
+          el.badgeGlyph.textContent = tok.char;
+          el.badgeHuneum.textContent = tok.hunEum;
+        } else {
+          el.badgeGlyph.style.display = 'none';
+          el.badgeHuneum.textContent = '훈·음 숨김';
+        }
+      }
+
       function loadActiveWritingChar() {
         clearAutoAdvance();
         isAnimating = false;
@@ -3293,8 +3330,7 @@
         const token = currentFlatTokens[activeTokenIndex];
         if (!item || !token) return;
 
-        el.badgeGlyph.textContent = token.char;
-        el.badgeHuneum.textContent = token.hunEum;
+        renderCanvasHunEumBadge(token);
         el.btnToggleOutline.classList.toggle('active', showOutline);
 
         currentCharMistakes = 0;
@@ -3495,6 +3531,14 @@
       });
 
       // --- Writing Controls ---
+      el.charHuneumBadge.addEventListener('click', (e) => {
+        e.stopPropagation();
+        store.settings.showCanvasHunEum = !(store.settings.showCanvasHunEum !== false);
+        saveStore();
+        el.optShowCanvasHuneum.checked = !!store.settings.showCanvasHunEum;
+        renderCanvasHunEumBadge();
+        showToast(store.settings.showCanvasHunEum ? '쓰기 칸 음·뜻을 보여줘요.' : '쓰기 칸 음·뜻을 숨겼어요.');
+      });
       el.btnToggleOutline.addEventListener('click', () => {
         if (mode !== 'study') return;
         showOutline = !showOutline;
@@ -4639,6 +4683,7 @@
 
       function syncSettingsUI() {
         el.optShowOutline.checked = !!store.settings.showOutlineDefault;
+        el.optShowCanvasHuneum.checked = store.settings.showCanvasHunEum !== false;
         el.optAutoAdvance.checked = !!store.settings.autoAdvance;
         el.optShowFullReading.checked = !!store.settings.showFullReadingDefault;
         el.optShowMeaning.checked = !!store.settings.showMeaningDefault;
@@ -4707,6 +4752,12 @@
             else writerInstance.hideOutline();
           }
         }
+      });
+
+      el.optShowCanvasHuneum.addEventListener('change', () => {
+        store.settings.showCanvasHunEum = el.optShowCanvasHuneum.checked;
+        saveStore();
+        renderCanvasHunEumBadge();
       });
 
       el.optAutoAdvance.addEventListener('change', () => {
