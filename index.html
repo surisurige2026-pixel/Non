@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -1886,6 +1887,246 @@
       font-weight: 700;
     }
 
+    /* Stroke Editor Modal */
+    .se-top-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: var(--gold-soft);
+      border: 1px solid #fde68a;
+      font-size: 13px;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .se-top-toggle small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #a16207;
+    }
+
+    .se-editor-body.disabled-area {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .se-svg-wrap {
+      position: relative;
+      width: min(260px, 100%);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .se-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .se-stroke-path {
+      cursor: pointer;
+      transition: fill 0.14s ease, opacity 0.14s ease;
+    }
+
+    .se-stroke-path:hover {
+      opacity: 0.85;
+    }
+
+    .se-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .se-tool-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 700;
+      gap: 4px;
+    }
+
+    .se-tool-btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+      color: var(--text-main);
+    }
+
+    .se-tool-btn.active {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: #ffffff;
+    }
+
+    .se-tool-btn.playing {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .se-pick-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--sky-soft);
+      border: 1px solid #7dd3fc;
+      color: #0369a1;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .se-pick-banner.visible {
+      display: flex;
+    }
+
+    .se-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .se-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .se-stroke-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .se-stroke-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .se-stroke-row.selected {
+      border-color: var(--sky);
+      background: #f0f9ff;
+    }
+
+    .se-row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .se-num-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .se-rev-tag {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .se-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .se-row-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .se-row-btn:hover:not(:disabled) {
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+
+    .se-row-btn.rev-on {
+      background: var(--gold-soft);
+      border-color: var(--gold-bright);
+      color: #b45309;
+    }
+
+    .se-status-msg {
+      text-align: center;
+      padding: 18px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+    }
+
+    .btn-open-stroke-editor {
+      width: 100%;
+      height: 42px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid var(--sky);
+      color: #0369a1;
+      font-size: 13.5px;
+      font-weight: 800;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .btn-open-stroke-editor:hover:not(:disabled) {
+      background: var(--sky-soft);
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -2513,6 +2754,16 @@
               <option value="bottom">정보 위 · 쓰기 아래</option>
             </select>
           </div>
+
+          <div style="padding-top:8px; border-top:1px dashed var(--border);">
+            <button type="button" id="btn-open-stroke-editor" class="btn-open-stroke-editor">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+              <span id="btn-open-stroke-editor-label">현재 한자 획순 수정 · 자유 필기 설정</span>
+            </button>
+          </div>
         </div>
 
         <div id="stab-decks" class="settings-section" style="display:none;">
@@ -2595,6 +2846,71 @@
       <div class="modal-footer">
         <button id="btn-dialog-cancel" class="btn-secondary">취소</button>
         <button id="btn-dialog-ok" class="btn-primary">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: Stroke Order Editor & Per-Character Freehand -->
+  <div id="modal-stroke-editor" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-se-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-se-title" class="modal-title">한자 획순 수정 · 자유 필기 설정</h2>
+        <button class="modal-close" data-close="modal-stroke-editor" aria-label="닫기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- Feature 1: Per-char freehand lock -->
+        <div class="se-top-toggle">
+          <div>
+            이 한자만 자유 필기 모드 고정
+            <small>획순 판정을 끄고 자유롭게 필기하는 모드로 고정합니다</small>
+          </div>
+          <label class="switch">
+            <input id="se-freehand-toggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Feature 2: Interactive Stroke Order Editor -->
+        <div id="se-editor-body" class="se-editor-body" style="display:flex; flex-direction:column; gap:10px;">
+          <div id="se-status-msg" class="se-status-msg" style="display:none;">획순 데이터를 불러오는 중...</div>
+
+          <div id="se-interactive-area" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="se-toolbar">
+              <button type="button" id="btn-se-pick-mode" class="se-tool-btn">순서대로 찍기</button>
+              <button type="button" id="btn-se-preview" class="se-tool-btn">▷ 미리보기</button>
+              <button type="button" id="btn-se-reset-orig" class="se-tool-btn">원래 획순 복원</button>
+            </div>
+
+            <div id="se-pick-banner" class="se-pick-banner">
+              <span id="se-pick-progress">1획부터 원하는 순서대로 획을 눌러 주세요</span>
+              <div style="display:flex; gap:5px;">
+                <button type="button" id="btn-se-pick-undo" class="se-tool-btn" style="height:28px; padding:0 8px; font-size:11.5px;">되돌리기</button>
+                <button type="button" id="btn-se-pick-cancel" class="se-tool-btn" style="height:28px; padding:0 8px; font-size:11.5px;">취소</button>
+              </div>
+            </div>
+
+            <div class="se-svg-wrap">
+              <svg id="se-svg" class="se-svg" viewBox="0 0 1024 1024" aria-label="획순 편집 캔버스"></svg>
+            </div>
+
+            <div class="se-legend">
+              <span><i class="se-dot" style="background:#16a34a;"></i>시작점</span>
+              <span><i class="se-dot" style="background:#e11d48;"></i>끝점</span>
+              <span><i class="se-dot" style="background:#0284c7;"></i>선택한 획</span>
+            </div>
+
+            <div id="se-stroke-list" class="se-stroke-list"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" data-close="modal-stroke-editor">취소</button>
+        <button id="btn-se-save" class="btn-primary">저장하기</button>
       </div>
     </div>
   </div>
@@ -3100,6 +3416,8 @@
             wrongCount: 0,
             inWrongNote: false
           })),
+          customStrokes: {},
+          freehandChars: {},
           settings: {
             ttsSlow: false,
             autoAdvance: true,
@@ -3129,6 +3447,8 @@
           if (parsed.chapters.length === 0) {
             parsed.chapters = JSON.parse(JSON.stringify(DEFAULT_CHAPTERS));
           }
+          parsed.customStrokes = (parsed.customStrokes && typeof parsed.customStrokes === 'object') ? parsed.customStrokes : {};
+          parsed.freehandChars = (parsed.freehandChars && typeof parsed.freehandChars === 'object') ? parsed.freehandChars : {};
           parsed.settings = Object.assign({}, buildInitialStore().settings, parsed.settings || {});
           return parsed;
         } catch (err) {
@@ -3196,6 +3516,19 @@
       let currentQuizState = null;
 
       let dialogCallback = null;
+      const rawCharDataCache = {};
+
+      // Stroke Editor Runtime State
+      let seState = {
+        char: '',
+        rawData: null,
+        steps: [], // [{ idx, rev }]
+        selectedStepIdx: 0,
+        pickMode: false,
+        pickedRawIdxs: [],
+        previewTimer: null,
+        previewing: false
+      };
 
       // DOM Elements
       const el = {
@@ -3305,6 +3638,23 @@
         optCanvasSizeVal: document.getElementById('opt-canvas-size-val'),
         optCanvasAlign: document.getElementById('opt-canvas-align'),
         optCanvasVPos: document.getElementById('opt-canvas-vpos'),
+        btnOpenStrokeEditor: document.getElementById('btn-open-stroke-editor'),
+        btnOpenStrokeEditorLabel: document.getElementById('btn-open-stroke-editor-label'),
+        modalSeTitle: document.getElementById('modal-se-title'),
+        seFreehandToggle: document.getElementById('se-freehand-toggle'),
+        seEditorBody: document.getElementById('se-editor-body'),
+        seStatusMsg: document.getElementById('se-status-msg'),
+        seInteractiveArea: document.getElementById('se-interactive-area'),
+        btnSePickMode: document.getElementById('btn-se-pick-mode'),
+        btnSePreview: document.getElementById('btn-se-preview'),
+        btnSeResetOrig: document.getElementById('btn-se-reset-orig'),
+        sePickBanner: document.getElementById('se-pick-banner'),
+        sePickProgress: document.getElementById('se-pick-progress'),
+        btnSePickUndo: document.getElementById('btn-se-pick-undo'),
+        btnSePickCancel: document.getElementById('btn-se-pick-cancel'),
+        seSvg: document.getElementById('se-svg'),
+        seStrokeList: document.getElementById('se-stroke-list'),
+        btnSeSave: document.getElementById('btn-se-save'),
         settingsNewDeckInput: document.getElementById('settings-new-deck-input'),
         btnSettingsAddDeck: document.getElementById('btn-settings-add-deck'),
         deckManageList: document.getElementById('deck-manage-list'),
@@ -3605,8 +3955,13 @@
         el.fallbackDoneBtn.classList.remove('visible');
         isFallbackMode = false;
 
+        if (store.freehandChars && store.freehandChars[token.char]) {
+          activateFallbackCanvas(token, true);
+          return;
+        }
+
         if (typeof HanziWriter === 'undefined') {
-          activateFallbackCanvas(token);
+          activateFallbackCanvas(token, false);
           return;
         }
 
@@ -3633,23 +3988,31 @@
             strokeAnimationSpeed: 1.75,
             delayBetweenStrokes: 140,
             strokeFadeDuration: 180,
+            charDataLoader: function (ch, onComplete, onError) {
+              fetchRawCharData(ch)
+                .then(raw => onComplete(applyCustomStrokes(ch, raw)))
+                .catch(err => { if (onError) onError(err); });
+            },
             onLoadCharDataSuccess: function (charData) {
               const curItem = getCurrentItem();
               const curTok = currentFlatTokens[activeTokenIndex];
               if (!curItem || curItem.id !== targetItemId || !curTok || curTok.key !== targetKey) return;
               totalStrokes = (charData && charData.strokes) ? charData.strokes.length : 0;
-              el.strokeBadge.textContent = totalStrokes ? `0 / ${totalStrokes}획` : '쓰기';
+              const isCustom = !!(store.customStrokes && store.customStrokes[token.char]);
+              el.strokeBadge.textContent = totalStrokes
+                ? `${isCustom ? '맞춤 · ' : ''}0 / ${totalStrokes}획`
+                : '쓰기';
               startWriterQuiz();
             },
             onLoadCharDataError: function () {
               const curItem = getCurrentItem();
               const curTok = currentFlatTokens[activeTokenIndex];
               if (!curItem || curItem.id !== targetItemId || !curTok || curTok.key !== targetKey) return;
-              activateFallbackCanvas(token);
+              activateFallbackCanvas(token, false);
             }
           });
         } catch (err) {
-          activateFallbackCanvas(token);
+          activateFallbackCanvas(token, false);
         }
       }
 
@@ -3703,14 +4066,50 @@
         }
       }
 
+      function fetchRawCharData(ch) {
+        if (rawCharDataCache[ch]) {
+          return Promise.resolve(rawCharDataCache[ch]);
+        }
+        if (typeof HanziWriter !== 'undefined' && typeof HanziWriter.loadCharacterData === 'function') {
+          return HanziWriter.loadCharacterData(ch).then(data => {
+            if (!data || !Array.isArray(data.strokes)) throw new Error('No stroke data');
+            rawCharDataCache[ch] = data;
+            return data;
+          });
+        }
+        return Promise.reject(new Error('HanziWriter unavailable'));
+      }
+
+      function applyCustomStrokes(ch, rawData) {
+        const custom = store.customStrokes && store.customStrokes[ch];
+        if (!custom || !Array.isArray(custom.steps) || custom.steps.length !== rawData.strokes.length) {
+          return rawData;
+        }
+        const strokes = custom.steps.map(s => rawData.strokes[s.idx]);
+        const medians = custom.steps.map(s => {
+          const orig = rawData.medians[s.idx] || [];
+          const cloned = orig.map(pt => [pt[0], pt[1]]);
+          return s.rev ? cloned.reverse() : cloned;
+        });
+        const out = { strokes, medians };
+        if (Array.isArray(rawData.radStrokes)) {
+          const radSet = new Set(rawData.radStrokes);
+          out.radStrokes = [];
+          custom.steps.forEach((s, newIdx) => {
+            if (radSet.has(s.idx)) out.radStrokes.push(newIdx);
+          });
+        }
+        return out;
+      }
+
       // --- Fallback Freehand Canvas ---
-      function activateFallbackCanvas(token) {
+      function activateFallbackCanvas(token, isLockedFreehand = false) {
         isFallbackMode = true;
         writerInstance = null;
         el.hanziTarget.innerHTML = '';
         el.fallbackLayer.classList.add('active');
         el.fallbackDoneBtn.classList.add('visible');
-        el.strokeBadge.textContent = '자유 쓰기';
+        el.strokeBadge.textContent = isLockedFreehand ? '자유 쓰기 (고정)' : '자유 쓰기';
         el.fallbackOutline.textContent = token.char;
         el.fallbackOutline.classList.toggle('visible', showOutline);
         setupFallbackCanvasResolution();
@@ -4971,6 +5370,14 @@
         el.optCanvasAlign.value = store.settings.canvasAlign || 'center';
         el.optCanvasVPos.value = store.settings.canvasVPos || 'top';
 
+        const activeTok = currentFlatTokens[activeTokenIndex];
+        if (activeTok) {
+          el.btnOpenStrokeEditor.disabled = false;
+          el.btnOpenStrokeEditorLabel.textContent = `현재 한자(${activeTok.char}) 획순 수정 · 자유 필기 설정`;
+        } else {
+          el.btnOpenStrokeEditor.disabled = true;
+          el.btnOpenStrokeEditorLabel.textContent = '현재 한자 획순 수정 · 자유 필기 설정';
+        }
         renderDeckManageList();
       }
 
@@ -5193,6 +5600,8 @@
               store = {
                 chapters: parsed.chapters,
                 items: parsed.items,
+                customStrokes: (parsed.customStrokes && typeof parsed.customStrokes === 'object') ? parsed.customStrokes : {},
+                freehandChars: (parsed.freehandChars && typeof parsed.freehandChars === 'object') ? parsed.freehandChars : {},
                 settings: Object.assign({}, buildInitialStore().settings, parsed.settings || {})
               };
               saveStore();
@@ -5289,6 +5698,352 @@
         });
       });
 
+      // --- Interactive Stroke Order Editor & Per-Char Freehand ---
+      function stopSePreview() {
+        if (seState.previewTimer) {
+          clearInterval(seState.previewTimer);
+          seState.previewTimer = null;
+        }
+        seState.previewing = false;
+        el.btnSePreview.classList.remove('playing');
+        el.btnSePreview.textContent = '▷ 미리보기';
+      }
+
+      function openStrokeEditorModal() {
+        const tok = currentFlatTokens[activeTokenIndex];
+        if (!tok) {
+          showToast('편집할 한자가 선택되어 있지 않아요.');
+          return;
+        }
+        closeModal('modal-settings');
+        stopSePreview();
+
+        seState.char = tok.char;
+        seState.rawData = null;
+        seState.steps = [];
+        seState.selectedStepIdx = 0;
+        seState.pickMode = false;
+        seState.pickedRawIdxs = [];
+
+        el.modalSeTitle.textContent = `한자 '${tok.char}' (${tok.hunEum}) 획순 · 자유 필기`;
+        const isFree = !!(store.freehandChars && store.freehandChars[tok.char]);
+        el.seFreehandToggle.checked = isFree;
+        el.seEditorBody.classList.toggle('disabled-area', isFree);
+
+        el.sePickBanner.classList.remove('visible');
+        el.btnSePickMode.classList.remove('active');
+        el.seInteractiveArea.style.display = 'none';
+        el.seStatusMsg.style.display = 'block';
+        el.seStatusMsg.textContent = '획순 데이터를 불러오는 중...';
+
+        openModal('modal-stroke-editor');
+
+        fetchRawCharData(tok.char)
+          .then(raw => {
+            if (seState.char !== tok.char) return;
+            seState.rawData = raw;
+            const saved = store.customStrokes && store.customStrokes[tok.char];
+            if (saved && Array.isArray(saved.steps) && saved.steps.length === raw.strokes.length) {
+              seState.steps = saved.steps.map(s => ({ idx: s.idx, rev: !!s.rev }));
+            } else {
+              seState.steps = raw.strokes.map((_, i) => ({ idx: i, rev: false }));
+            }
+            seState.selectedStepIdx = 0;
+            el.seStatusMsg.style.display = 'none';
+            el.seInteractiveArea.style.display = 'flex';
+            renderStrokeEditorUI();
+          })
+          .catch(() => {
+            if (seState.char !== tok.char) return;
+            el.seInteractiveArea.style.display = 'none';
+            el.seStatusMsg.style.display = 'block';
+            el.seStatusMsg.textContent = '이 한자는 획순 데이터를 불러올 수 없어요. 위 스위치를 켜서 자유 필기 모드로 사용해 주세요.';
+          });
+      }
+
+      function toSvgPt(pt) {
+        return [pt[0], 900 - pt[1]];
+      }
+
+      function renderStrokeEditorUI(previewUpTo = null) {
+        const raw = seState.rawData;
+        if (!raw) return;
+
+        // Build SVG: grid + strokes (flipped Y via translate(0,900) scale(1,-1)) + overlays (upright)
+        let gridHtml = `
+          <rect x="24" y="24" width="976" height="976" fill="none" stroke="#e5e0d5" stroke-width="6" rx="28" />
+          <line x1="512" y1="24" x2="512" y2="1000" stroke="#d4cdc0" stroke-width="5" stroke-dasharray="22 18" />
+          <line x1="24" y1="512" x2="1000" y2="512" stroke="#d4cdc0" stroke-width="5" stroke-dasharray="22 18" />
+        `;
+
+        let pathsHtml = '';
+        let labelsHtml = '';
+        let dirOverlayHtml = '';
+
+        seState.steps.forEach((step, orderIdx) => {
+          const rawIdx = step.idx;
+          const d = raw.strokes[rawIdx];
+          let fill = '#cbd5e1';
+          let opacity = 0.92;
+
+          if (previewUpTo !== null) {
+            if (orderIdx < previewUpTo) fill = '#0d9488';
+            else if (orderIdx === previewUpTo) fill = '#0284c7';
+            else { fill = '#e2e8f0'; opacity = 0.5; }
+          } else if (seState.pickMode) {
+            const pPos = seState.pickedRawIdxs.indexOf(rawIdx);
+            if (pPos !== -1) fill = '#0d9488';
+            else fill = '#cbd5e1';
+          } else {
+            if (orderIdx === seState.selectedStepIdx) fill = '#0284c7';
+            else fill = '#94a3b8';
+          }
+
+          pathsHtml += `<path class="se-stroke-path" data-order-idx="${orderIdx}" data-raw-idx="${rawIdx}" d="${d}" fill="${fill}" fill-opacity="${opacity}" stroke="#ffffff" stroke-width="8" />`;
+
+          // Stroke number badge position from median start/mid
+          const med = raw.medians[rawIdx] || [];
+          if (med.length > 0) {
+            const orderedMed = step.rev ? med.slice().reverse() : med;
+            const startPt = toSvgPt(orderedMed[0]);
+            const endPt = toSvgPt(orderedMed[orderedMed.length - 1]);
+            const midPt = toSvgPt(orderedMed[Math.floor(orderedMed.length / 2)]);
+
+            let showNum = null;
+            let badgeFill = '#475569';
+            if (previewUpTo !== null) {
+              if (orderIdx <= previewUpTo) {
+                showNum = orderIdx + 1;
+                badgeFill = orderIdx === previewUpTo ? '#0284c7' : '#0f766e';
+              }
+            } else if (seState.pickMode) {
+              const pPos = seState.pickedRawIdxs.indexOf(rawIdx);
+              if (pPos !== -1) {
+                showNum = pPos + 1;
+                badgeFill = '#0f766e';
+              }
+            } else {
+              showNum = orderIdx + 1;
+              badgeFill = orderIdx === seState.selectedStepIdx ? '#0284c7' : '#475569';
+            }
+
+            if (showNum !== null) {
+              labelsHtml += `
+                <g pointer-events="none">
+                  <circle cx="${midPt[0]}" cy="${midPt[1]}" r="34" fill="${badgeFill}" stroke="#ffffff" stroke-width="6" />
+                  <text x="${midPt[0]}" y="${midPt[1] + 13}" text-anchor="middle" font-size="38" font-weight="800" fill="#ffffff" font-family="sans-serif">${showNum}</text>
+                </g>
+              `;
+            }
+
+            // Direction line + green start dot + red end dot for active/preview stroke
+            const isHighlighted = (previewUpTo !== null && orderIdx === previewUpTo) ||
+              (previewUpTo === null && !seState.pickMode && orderIdx === seState.selectedStepIdx);
+
+            if (isHighlighted && orderedMed.length >= 2) {
+              const polyPts = orderedMed.map(p => toSvgPt(p).join(',')).join(' ');
+              dirOverlayHtml += `
+                <g pointer-events="none">
+                  <polyline points="${polyPts}" fill="none" stroke="#f59e0b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22 18" />
+                  <circle cx="${startPt[0]}" cy="${startPt[1]}" r="26" fill="#16a34a" stroke="#ffffff" stroke-width="7" />
+                  <circle cx="${endPt[0]}" cy="${endPt[1]}" r="26" fill="#e11d48" stroke="#ffffff" stroke-width="7" />
+                </g>
+              `;
+            }
+          }
+        });
+
+        el.seSvg.innerHTML = `${gridHtml}<g transform="translate(0, 900) scale(1, -1)">${pathsHtml}</g>${dirOverlayHtml}${labelsHtml}`;
+
+        // Render bottom stroke list
+        el.seStrokeList.innerHTML = seState.steps.map((step, idx) => {
+          const isSel = idx === seState.selectedStepIdx && !seState.pickMode;
+          return `
+            <div class="se-stroke-row ${isSel ? 'selected' : ''}" data-step-idx="${idx}">
+              <div class="se-row-left">
+                <span class="se-num-badge">${idx + 1}</span>
+                <span>${idx + 1}획 <small style="color:var(--text-muted); font-weight:500;">(원본 ${step.idx + 1}획)</small></span>
+                ${step.rev ? '<span class="se-rev-tag">방향 반전</span>' : ''}
+              </div>
+              <div class="se-row-actions">
+                <button type="button" class="se-row-btn" data-se-act="up" title="앞으로 이동" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" class="se-row-btn" data-se-act="down" title="뒤로 이동" ${idx === seState.steps.length - 1 ? 'disabled' : ''}>↓</button>
+                <button type="button" class="se-row-btn ${step.rev ? 'rev-on' : ''}" data-se-act="rev" title="긋는 방향 반전">⇄</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      el.btnOpenStrokeEditor.addEventListener('click', openStrokeEditorModal);
+
+      el.seFreehandToggle.addEventListener('change', () => {
+        el.seEditorBody.classList.toggle('disabled-area', el.seFreehandToggle.checked);
+      });
+
+      el.seSvg.addEventListener('click', (e) => {
+        const pathEl = e.target.closest('.se-stroke-path');
+        if (!pathEl || !seState.rawData) return;
+        stopSePreview();
+
+        const orderIdx = Number(pathEl.getAttribute('data-order-idx'));
+        const rawIdx = Number(pathEl.getAttribute('data-raw-idx'));
+
+        if (seState.pickMode) {
+          if (seState.pickedRawIdxs.includes(rawIdx)) {
+            showToast('이미 선택한 획이에요.');
+            return;
+          }
+          seState.pickedRawIdxs.push(rawIdx);
+          const total = seState.rawData.strokes.length;
+          if (seState.pickedRawIdxs.length >= total) {
+            // Apply picked order while keeping each stroke's rev flag
+            const revMap = new Map(seState.steps.map(s => [s.idx, s.rev]));
+            seState.steps = seState.pickedRawIdxs.map(rIdx => ({ idx: rIdx, rev: !!revMap.get(rIdx) }));
+            seState.pickMode = false;
+            seState.pickedRawIdxs = [];
+            seState.selectedStepIdx = 0;
+            el.sePickBanner.classList.remove('visible');
+            el.btnSePickMode.classList.remove('active');
+            renderStrokeEditorUI();
+            showToast('순서대로 찍기 완료! 저장하기를 눌러 적용하세요.');
+          } else {
+            el.sePickProgress.textContent = `${seState.pickedRawIdxs.length} / ${total}획 선택됨 · 다음 획을 눌러 주세요`;
+            renderStrokeEditorUI();
+          }
+        } else {
+          seState.selectedStepIdx = orderIdx;
+          renderStrokeEditorUI();
+        }
+      });
+
+      el.seStrokeList.addEventListener('click', (e) => {
+        const row = e.target.closest('.se-stroke-row');
+        if (!row) return;
+        stopSePreview();
+        const idx = Number(row.getAttribute('data-step-idx'));
+        const actBtn = e.target.closest('[data-se-act]');
+
+        if (!actBtn) {
+          seState.selectedStepIdx = idx;
+          renderStrokeEditorUI();
+          return;
+        }
+        if (actBtn.disabled) return;
+        const act = actBtn.getAttribute('data-se-act');
+
+        if (act === 'up' && idx > 0) {
+          [seState.steps[idx - 1], seState.steps[idx]] = [seState.steps[idx], seState.steps[idx - 1]];
+          seState.selectedStepIdx = idx - 1;
+        } else if (act === 'down' && idx < seState.steps.length - 1) {
+          [seState.steps[idx + 1], seState.steps[idx]] = [seState.steps[idx], seState.steps[idx + 1]];
+          seState.selectedStepIdx = idx + 1;
+        } else if (act === 'rev') {
+          seState.steps[idx].rev = !seState.steps[idx].rev;
+          seState.selectedStepIdx = idx;
+        }
+        renderStrokeEditorUI();
+      });
+
+      el.btnSePickMode.addEventListener('click', () => {
+        if (!seState.rawData) return;
+        stopSePreview();
+        seState.pickMode = !seState.pickMode;
+        seState.pickedRawIdxs = [];
+        el.btnSePickMode.classList.toggle('active', seState.pickMode);
+        el.sePickBanner.classList.toggle('visible', seState.pickMode);
+        el.sePickProgress.textContent = `0 / ${seState.rawData.strokes.length}획 선택됨 · 1획부터 눌러 주세요`;
+        renderStrokeEditorUI();
+      });
+
+      el.btnSePickUndo.addEventListener('click', () => {
+        if (!seState.pickMode || !seState.pickedRawIdxs.length) return;
+        seState.pickedRawIdxs.pop();
+        el.sePickProgress.textContent = `${seState.pickedRawIdxs.length} / ${seState.rawData.strokes.length}획 선택됨 · 다음 획을 눌러 주세요`;
+        renderStrokeEditorUI();
+      });
+
+      el.btnSePickCancel.addEventListener('click', () => {
+        seState.pickMode = false;
+        seState.pickedRawIdxs = [];
+        el.btnSePickMode.classList.remove('active');
+        el.sePickBanner.classList.remove('visible');
+        renderStrokeEditorUI();
+      });
+
+      el.btnSePreview.addEventListener('click', () => {
+        if (!seState.rawData || !seState.steps.length) return;
+        if (seState.previewing) {
+          stopSePreview();
+          renderStrokeEditorUI();
+          return;
+        }
+        seState.pickMode = false;
+        el.btnSePickMode.classList.remove('active');
+        el.sePickBanner.classList.remove('visible');
+        seState.previewing = true;
+        el.btnSePreview.classList.add('playing');
+        el.btnSePreview.textContent = '■ 중지';
+
+        let step = 0;
+        renderStrokeEditorUI(step);
+        seState.previewTimer = setInterval(() => {
+          step += 1;
+          if (step >= seState.steps.length) {
+            stopSePreview();
+            renderStrokeEditorUI();
+          } else {
+            renderStrokeEditorUI(step);
+          }
+        }, 650);
+      });
+
+      el.btnSeResetOrig.addEventListener('click', () => {
+        if (!seState.rawData) return;
+        stopSePreview();
+        seState.pickMode = false;
+        seState.pickedRawIdxs = [];
+        el.btnSePickMode.classList.remove('active');
+        el.sePickBanner.classList.remove('visible');
+        seState.steps = seState.rawData.strokes.map((_, i) => ({ idx: i, rev: false }));
+        seState.selectedStepIdx = 0;
+        renderStrokeEditorUI();
+        showToast('원래 획순으로 되돌렸어요. 저장하기를 눌러 반영하세요.');
+      });
+
+      el.btnSeSave.addEventListener('click', () => {
+        stopSePreview();
+        const ch = seState.char;
+        if (!ch) return;
+
+        if (!store.freehandChars) store.freehandChars = {};
+        if (!store.customStrokes) store.customStrokes = {};
+
+        if (el.seFreehandToggle.checked) {
+          store.freehandChars[ch] = true;
+        } else {
+          delete store.freehandChars[ch];
+        }
+
+        if (seState.rawData && seState.steps.length === seState.rawData.strokes.length) {
+          const isDefault = seState.steps.every((s, i) => s.idx === i && !s.rev);
+          if (isDefault) {
+            delete store.customStrokes[ch];
+          } else {
+            store.customStrokes[ch] = {
+              steps: seState.steps.map(s => ({ idx: s.idx, rev: !!s.rev }))
+            };
+          }
+        }
+
+        saveStore();
+        closeModal('modal-stroke-editor');
+        if (mode === 'study') loadActiveWritingChar();
+        showToast(el.seFreehandToggle.checked
+          ? `'${ch}' 자유 필기 모드로 고정했어요.`
+          : `'${ch}' 획순 설정을 저장했어요!`);
+      });
+
       // --- Modal Close, Keyboard & Resize ---
       document.querySelectorAll('[data-close]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
@@ -5346,4 +6101,3 @@
   </script>
 </body>
 </html>
-```
